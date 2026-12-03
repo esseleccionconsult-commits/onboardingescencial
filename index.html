@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding Escencial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@600;700&family=Catamaran:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  cálida y profesional: una bienvenida humana con orden de proceso
+   BRAND  paleta Escencial: navy #020f27, azul #0b4a6e, cian #22d9df, verde #6b9432, lima #c1ff72, rosado #faf1f1
+   IDEA   un camino de inducción: cada paso es una estación que la persona va completando
+   PICTURE el recorrido dibujado en la portada, con las estaciones que se llenan al tildar tareas
+   COLOUR navy Escencial dominante, blanco y rosado claro de fondo, lima como acento, cian y verde de apoyo
+   TYPE   Anton para portada y números, Poppins para títulos, Catamaran para texto
+   LAYOUT portada a todo ancho con título arriba y camino debajo; secciones con su propia "portada" de color; en celular todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#000000);--ink:light-dark(#020f27,#f4f6f8);--soft:light-dark(#4a5566,#c0c0c0);--deep:#020f27;--deep2:light-dark(#0b4a6e,#0e5a85);--link:light-dark(#0b4a6e,#22d9df);--tint:light-dark(#faf1f1,#252525);--line:light-dark(#ead9d9,#3a3a3a);--acc:#c1ff72;--cyan:#22d9df;--green:#6b9432}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Catamaran,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:0;font-size:clamp(38px,6vw,64px);line-height:1.05}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:19px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-inline:max(5vw,16px)}
+.hero{background:var(--deep);color:#fff;padding-bottom:0}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{max-width:640px;font-size:18px;color:#dfe5ec;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.brand{font-family:Poppins;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.prog{display:flex;align-items:center;gap:12px;font-weight:600}
+.meter{width:160px;height:10px;border-radius:9px;background:#ffffff26;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.fig{position:relative;height:250px;margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--soft)}
+nav a:hover,nav a:focus-visible{background:var(--tint);color:var(--ink)}
+.cover{border-radius:20px;padding:28px clamp(20px,3vw,36px);color:#fff;margin-bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.cover p{margin:8px 0 0;color:#ffffffd9;max-width:620px}
+.cover .tag{font-weight:600;font-size:14px;background:#ffffff26;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.c-green{background:#0b4a6e}.c-blue{background:#020f27}.c-dark{background:#252525}.c-coral,.c-lime{color:#020f27}.c-coral{background:var(--cyan)}.c-lime{background:var(--acc)}
+.c-coral p,.c-lime p{color:#020f27cc}.c-coral .tag,.c-lime .tag{background:#020f271a}
+.letter{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.letter blockquote{margin:0;font-size:17px}
+.sign{font-weight:600;margin-top:16px}
+.panel{background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:22px}
+.panel h3{margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--deep2);color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,nav a:focus-visible,.task input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.units{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.unit{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.unit header{padding:18px 20px;color:#fff}
+.unit header small{display:block;opacity:.85;font-size:14px}
+.unit .in{padding:18px 20px;flex:1}
+.unit h4{margin:0 0 6px;font-size:15px}
+.unit ul{margin:0 0 14px;padding-left:18px}
+.unit li{margin-bottom:4px}
+.unit .web{padding:0 20px 18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.social{border-collapse:collapse;width:100%;font-size:15px}
+.social th,.social td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.social th:first-child,.social td:first-child{text-align:left}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.no{color:var(--line)}
+.steps{display:grid;gap:16px}
+.step{border:1px solid var(--line);border-radius:18px;display:grid;grid-template-columns:72px minmax(0,1fr)}
+.step .n{font-family:Anton,Impact,sans-serif;font-size:32px;display:flex;justify-content:center;padding-top:20px;background:var(--tint);border-radius:18px 0 0 18px;color:var(--deep2)}
+.step.done .n{background:var(--acc);color:#020f27}
+.step .body{padding:20px clamp(16px,2.5vw,28px)}
+.step .body>p{color:var(--soft);margin-top:6px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.task input{width:22px;height:22px;margin-top:2px;accent-color:var(--deep2);flex:none;cursor:pointer}
+.task label{cursor:pointer;font-weight:500}
+.task.ok label{text-decoration:line-through;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.links a{font-size:14px;font-weight:600;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--tint);border:1px solid var(--line)}
+.links a{color:var(--link)}
+.links a:hover{border-color:var(--link)}
+.links a.slk{border-style:dashed}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+.tree{display:grid;gap:0}
+.mother .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mother header h3{font-size:26px}
+.branch{height:44px;position:relative}
+.branch::before{content:"";position:absolute;left:50%;top:0;height:22px;border-left:3px solid var(--link)}
+.branch i{position:absolute;left:25%;right:25%;top:22px;height:22px;border:3px solid var(--link);border-bottom:0;border-radius:12px 12px 0 0}
+.kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.in p{margin-bottom:12px}
+#viewer{width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;overflow:hidden}
+#viewer[open]{display:flex;flex-direction:column}
+.vhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-family:Poppins}
+.vbody{overflow-y:auto;padding:16px;background:var(--tint);display:grid;gap:14px}
+.vbody img{width:100%;height:auto;border-radius:6px;box-shadow:0 1px 4px #0003;background:#fff}
+.doc{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.doc:first-of-type{border-top:0}
+.doc .ic{flex:none;width:40px;height:48px;border-radius:6px;background:var(--deep);color:var(--acc);display:grid;place-items:center;font:700 12px Poppins}
+.doc h4{margin:0;font-family:Poppins;font-size:16px}
+.sub{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px}
+.sub li{padding-left:18px;position:relative}
+.sub li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--acc);border:1.5px solid var(--deep2)}
+.sub li strong{display:block}
+.sum{font-size:15px;color:var(--soft);margin:4px 0 2px;max-width:760px}
+.locs{display:grid;gap:12px}
+.loc{display:grid;gap:2px;padding-top:12px;border-top:1px solid var(--line)}
+.loc:first-child{border-top:0;padding-top:0}
+.loc span{font-size:15px}
+.loc a{font-size:14px;font-weight:600;color:var(--link)}
+.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.val{background:var(--tint);border-radius:14px;padding:16px 18px}
+.val strong{display:block;font-family:Poppins;font-size:16px;margin-bottom:4px}
+.val span{font-size:15px;color:var(--soft)}
+.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
+.mv .panel p:last-child{margin:0}
+.lnk{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--tint);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--link);text-decoration:none;white-space:nowrap}
+.lnk:hover{border-color:var(--link)}
+.warn{background:#22d9df1f;border:1px solid #22d9df88;border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.area{border:1px solid var(--line);border-radius:16px;padding:18px}
+.area .cnt{font-family:Anton,Impact,sans-serif;font-size:36px;color:var(--link)}
+.lead2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.person{display:flex;gap:14px;align-items:center;background:var(--tint);border-radius:16px;padding:16px}
+.av{width:52px;height:52px;border-radius:50%;background:var(--deep);color:var(--acc);display:grid;place-items:center;font-family:Poppins;font-weight:700;flex:none}
+.tbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ablk{margin-bottom:30px}
+.ah{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.ah .cnt{font-family:Anton,Impact,sans-serif;font-size:30px;color:var(--link)}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;background:var(--bg);position:relative}
+.pc strong{display:block;line-height:1.25;font-family:Poppins;font-size:15px}
+.pc strong a{text-decoration:none}.pc strong a:hover{text-decoration:underline}
+.pc .r{font-size:14px;color:var(--soft);line-height:1.3;margin-top:4px}
+.ph{width:96px;height:96px;border-radius:50%;margin:0 auto 12px;background:var(--deep);color:var(--acc);display:grid;place-items:center;font:700 26px Poppins,sans-serif;overflow:hidden;border:3px solid var(--acc)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.big{width:120px;height:120px;margin:0}
+.pc .ed{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--tint);color:var(--ink);font:600 13px Catamaran;cursor:pointer}
+.addc{border:2px dashed var(--line);border-radius:16px;background:transparent;color:var(--link);font:600 15px Catamaran;cursor:pointer;min-height:170px}
+.addc:hover,.addc:focus-visible{border-color:var(--link)}
+.empty{color:var(--soft);font-size:15px}
+dialog{border:0;border-radius:20px;padding:0;width:min(480px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#020f27b3}
+#pform{padding:24px;display:grid;gap:6px}
+.phedit{display:flex;gap:18px;align-items:center;margin:10px 0 8px;flex-wrap:wrap}
+.phbtns{display:grid;gap:8px}
+.fl{font-weight:600;font-size:15px;margin-top:8px}
+#pform input,#pform select{font:16px Catamaran,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+#pform input:focus-visible,#pform select:focus-visible{outline:3px solid var(--link);outline-offset:1px}
+.dact{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#pdel.sure{background:#c62828;color:#fff;border-color:#c62828}
+footer{background:var(--deep);color:#dfe5ec}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.wabox{display:grid;gap:6px;justify-items:start}
+.mail{font-weight:600;color:var(--acc)}
+@media(max-width:900px){.units{grid-template-columns:minmax(0,1fr)}.letter{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.kids,.mother .cols{grid-template-columns:minmax(0,1fr)}.branch{height:24px}.branch i{display:none}.branch::before{height:24px}}
+@media(max-width:600px){.mv,.grid2,.lead2{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:52px minmax(0,1fr)}.step .n{font-size:22px}.fig{height:200px}.social{font-size:13px}.social th,.social td{padding:8px 4px}.meter{width:110px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.meter i{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <span class="brand">Escencial</span>
+    </div>
+    <h1>¡Bienvenido/a al equipo de <em>Escencial</em>!</h1>
+    <p class="lead">¡Qué alegría tenerte con nosotros! Queremos que te sientas parte desde el primer día. Este es el camino que vamos a recorrer juntos: todo está pensado para que te integres de la mejor manera y nos conozcamos bien.</p>
+    <div class="fig" id="path" aria-label="Recorrido de inducción en 6 pasos"><svg id="svg"></svg></div>
+  </div>
+</section>
+
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#proposito">Propósito</a><a href="#unidades">Unidades de negocio</a><a href="#redes">Redes</a><a href="#induccion">Pasos de inducción</a><a href="#equipo">Equipo</a><a href="#contacto">Dudas</a>
+</div></nav>
+
+<section class="band" id="proposito"><div class="wrap">
+  <div class="cover c-green"><div><h2>Nuestro propósito y cultura</h2><p>Por qué existe Escencial, hacia dónde vamos y los valores que nos guían.</p></div><span class="tag">Lectura de 5 minutos</span></div>
+  <div class="letter">
+    <blockquote>
+      <p>Desde Escencial, nuestro propósito es claro: queremos acompañar y colaborar con quienes buscan empleo, sustento o una nueva oportunidad. Lo hacemos desde una mirada humana y profesional, abrazando el inicio, el desarrollo y el cierre de cada etapa laboral con dignidad, entrega y aprendizaje.</p>
+      <p>Creemos que cada persona que llega aquí resuena con parte de su tikún, de su camino evolutivo. Tal vez, como muchos de nosotros, viene a superarse, sanar, aprender o enseñar. En mi caso, como fundadora, Escencial nació del dolor y el amor: mi abuela materna no sabía leer ni escribir, y crió sola a sus hijos. Su historia marcó mi alma y sembró en mí el deseo profundo de estudiar, aprender y ayudar. Ese dolor se transformó en una luz que hoy guía esta comunidad.</p>
+      <p>Este espacio está hecho con esa energía. Acá vas a encontrar formación, guía y acompañamiento real, con cursos que van desde la contabilidad en Argentina, el liderazgo consciente, el eneagrama y la selección de personal, y mucho más. Todo con una mirada profesional y humana, orientada a que puedas desarrollarte con coherencia, amor propio y propósito.</p>
+      <p>Que este sea un lugar donde tus ojos brillen. Y si algún día dejan de hacerlo, te invito a hacerte la pregunta: «¿Es este aún mi lugar?». Porque cuando hay brillo, hay propósito. Y si hay propósito, acá estamos para caminar con vos. Somos libres y responsables.</p>
+      <p class="sign">Un abrazo enorme,<br>Laura y todos los que estamos en este lugar, vibrando en dignificarnos, aprender y dar aprendizaje.</p>
+    </blockquote>
+    <div>
+      <div class="panel">
+        <h3>5 minutos geniales sobre nuestra cultura</h3>
+        <p>Conocé la cultura organizacional de Escencial en un documento breve.</p>
+        <button class="btn" data-doc="cultura-organizacional" data-n="3" data-t="Cultura organizacional">Leer el documento</button>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3>¿Dónde nos encontramos?</h3>
+        <div class="locs">
+          <div class="loc"><strong>Sucursal Tucumán</strong><span>Catamarca 873, San Miguel de Tucumán</span><a href="https://www.google.com/maps/search/?api=1&query=Catamarca+873+San+Miguel+de+Tucuman" target="_blank" rel="noopener">Ver en el mapa</a></div>
+          <div class="loc"><strong>Sucursal Buenos Aires</strong><span>Paraguay 635, C1008AAT, Ciudad Autónoma de Buenos Aires</span><a href="https://www.google.com/maps/search/?api=1&query=Paraguay+635+CABA" target="_blank" rel="noopener">Ver en el mapa</a></div>
+          <div class="loc"><strong>Sucursal Bolivia</strong><span>Manzana 40, torre 2, piso 10, Santa Cruz de la Sierra</span><a href="https://www.google.com/maps/search/?api=1&query=Manzana+40+Santa+Cruz+de+la+Sierra+Bolivia" target="_blank" rel="noopener">Ver en el mapa</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mv">
+    <div class="panel"><h3>Misión</h3><p>Contribuir al desarrollo integral de profesionales y colaboradores con programas de capacitación innovadores y servicios de consultoría organizacional de calidad, en un entorno de aprendizaje continuo y colaboración.</p></div>
+    <div class="panel"><h3>Visión</h3><p>Ser referentes en formación profesional en Latinoamérica por nuestra adaptabilidad a nuevas tecnologías, el aporte de valor mediante la innovación y una educación accesible y de alta calidad.</p></div>
+  </div>
+  <h3 style="margin-top:36px;font-size:24px">Nuestros valores</h3>
+  <div class="vals">
+    <div class="val"><strong>Compromiso con la excelencia</strong><span>Brindamos servicios de alta calidad y alcanzamos los objetivos de la organización.</span></div>
+    <div class="val"><strong>Rentabilidad y eficiencia</strong><span>Optimizamos recursos para asegurar la sostenibilidad.</span></div>
+    <div class="val"><strong>Trabajo en equipo</strong><span>El éxito se construye entre todos.</span></div>
+    <div class="val"><strong>Formación continua</strong><span>El aprendizaje constante es clave para el desarrollo.</span></div>
+    <div class="val"><strong>Innovación</strong><span>Incorporamos nuevas tecnologías y soluciones creativas.</span></div>
+    <div class="val"><strong>Disciplina y responsabilidad</strong><span>Actuamos con dedicación y constancia.</span></div>
+    <div class="val"><strong>Honestidad y transparencia</strong><span>Fomentamos una comunicación abierta y ética.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="unidades" style="background:var(--tint)"><div class="wrap">
+  <div class="cover c-blue"><div><h2>¿Con qué unidades debés trabajar?</h2><p>Todos somos uno: nuestro deber principal es cuidar de todas las unidades de negocio que pertenecen a Escencial Madre.</p></div><span class="tag">Escencial Madre</span></div>
+  <div class="tree">
+    <article class="unit mother">
+      <header style="background:#020f27;color:#fff"><small>Unidad principal</small><h3>Escencial</h3></header>
+      <div class="in">
+        <div class="cols"><div><h4>Qué vendemos</h4><ul>
+          <li>Programas de formación y especialización profesional (cursos, diplomados, talleres, webinars)</li>
+          <li>Consultoría organizacional en RR. HH., cultura, procesos y liderazgo</li>
+          <li>Constelaciones organizacionales aplicadas (cursos, talleres y proyectos de transformación)</li>
+          <li>Asesoramiento integral a sindicatos y obras sociales</li>
+          <li>Contenidos digitales (podcasts, cápsulas de conocimiento, manuales)</li>
+          <li>Productos de inteligencia artificial aplicada a RR. HH.</li></ul></div>
+        <div><h4>Cómo lo vendemos</h4><ul>
+          <li>Página web oficial</li><li>CRM (Clienty)</li><li>Email marketing</li><li>WhatsApp Business</li><li>Redes sociales (Facebook, Instagram, LinkedIn)</li><li>Alianzas y convenios institucionales</li></ul>
+          <a class="btn ghost" href="https://escencialconsultora.com.ar/index" target="_blank" rel="noopener">Ver sitio web</a></div></div>
+      </div>
+    </article>
+    <div class="branch" aria-hidden="true"><i></i></div>
+    <div class="kids">
+      <article class="unit">
+        <header style="background:#0b4a6e;color:#fff"><small>Nace de Escencial</small><h3>Escencial LATAM</h3></header>
+        <div class="in"><p>Lleva la propuesta de formación y consultoría de Escencial a Latinoamérica, con sede en Santa Cruz de la Sierra, Bolivia.</p><h4>Cómo lo vendemos</h4><ul><li>Página web oficial</li><li>Contacto directo (CRM, WhatsApp, email)</li><li>Red de contactos y alianzas estratégicas</li><li>Redes sociales (Instagram y Facebook)</li></ul></div>
+      </article>
+      <article class="unit">
+        <header style="background:#22d9df;color:#020f27"><small>Nace de Escencial</small><h3>Esselección</h3></header>
+        <div class="in"><h4>Qué vendemos</h4><ul><li>Selección de personal (headhunting, búsquedas ejecutivas y operativas)</li><li>Evaluaciones de talento y assessment personalizados</li><li>Programas de outplacement</li><li>Estrategias de employer branding</li></ul><h4>Cómo lo vendemos</h4><ul><li>Página web oficial</li><li>Contacto directo (CRM, WhatsApp, email)</li><li>Red de contactos y alianzas estratégicas</li><li>Redes sociales profesionales</li></ul></div>
+        <div class="web"><a class="btn ghost" href="https://www.esseleccion.com.ar/index" target="_blank" rel="noopener">Ver sitio web</a></div>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="redes"><div class="wrap">
+  <div class="cover c-coral"><div><h2>Nuestras redes oficiales</h2><p>Ingresá a todas y seguilas desde un mismo perfil.</p></div><span class="tag">10 perfiles</span></div>
+  <div class="scroll"><table class="social" id="social"></table></div>
+  
+</div></section>
+
+<section class="band" id="induccion" style="background:var(--tint)"><div class="wrap">
+  <div class="cover c-lime"><div><h2>Pasos de inducción</h2><p>Lo que vamos a recorrer juntos en tus primeros días, de la mano de RR. HH.</p></div><span class="tag">6 pasos</span></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band" id="equipo"><div class="wrap">
+  <div class="cover c-dark"><div><h2>Equipo Escencial</h2><p>Conocé a quienes forman cada área de Escencial.</p></div><div class="tbar"><span class="tag" id="total"></span></div></div>
+  <div id="areas"></div>
+</div></section>
+
+<footer class="band" id="contacto"><div class="wrap">
+  <div><h2 style="color:#fff">¿Dudas?</h2><p style="margin-top:8px;max-width:560px">Escribile a RR. HH. por WhatsApp. Te vamos a acompañar en todo el proceso.</p></div>
+  <div class="wabox"><a class="btn" id="wa" href="https://wa.me/5491138087157" target="_blank" rel="noopener" style="background:var(--acc);color:#020f27">Escribir por WhatsApp</a><span class="mail">+54 9 11 3808-7157</span></div>
+</div></footer>
+<dialog id="viewer" aria-label="Documento"><div class="vhead"><strong id="vtitle"></strong><button class="btn ghost" id="vclose">Cerrar</button></div><div class="vbody" id="vbody"></div></dialog>
+
+<script>
+{
+const S='https://elescencialconsultora.slack.com/';
+
+const nets=['Instagram','Facebook','LinkedIn','TikTok'];
+const soc=[
+ ['Escencial Consultora',['https://www.instagram.com/escencialconsultora','https://www.facebook.com/share/1Fxq42VS4i/','https://www.linkedin.com/company/escencialconsultora/','']],
+ ['Escencial LATAM',['https://www.instagram.com/escencialconsultoralatam','https://www.facebook.com/share/18PcY8Kvrt/','','']],
+ ['Esselección',['https://www.instagram.com/esseleccion','https://www.facebook.com/share/15MFqdqWZi/','https://www.linkedin.com/company/esselecci%C3%B3n/','https://www.tiktok.com/@esseleccion']]
+];
+document.getElementById('social').innerHTML=`<thead><tr><th>Cuenta</th>${nets.map(n=>`<th>${n}</th>`).join('')}</tr></thead><tbody>${soc.map(r=>`<tr><td><strong>${r[0]}</strong></td>${r[1].map((u,i)=>`<td>${u?`<a class="lnk" href="${u}" target="_blank" rel="noopener" aria-label="${r[0]} en ${nets[i]}">Seguir</a>`:'<span class="no">—</span>'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+
+const L=(t,u,doc,n)=>({t,u,doc,n});
+const steps=[
+ {t:'Presentación de las áreas',d:'Te presentamos a los líderes y equipos de cada área para que conozcas la estructura de Escencial y a tus compañeros. La presentación puede ser presencial, recorriendo las áreas, o por Zoom.'},
+ {t:'Registro horario y grupos de comunicación',d:'Es fundamental que quede registrado tu horario para que RR. HH. lleve el control de tus ingresos y salidas.',k:[
+  {x:'Registro en el reloj',r:'Si trabajás de forma presencial, RR. HH. registra tu huella en el reloj de control horario.'},
+  {x:'Grupo interno de WhatsApp',r:'Te sumamos al grupo interno de Escencial para el día a día con el equipo.'},
+  {x:'Grupo de difusión',r:'Por este canal RR. HH. comunica las novedades y avisos importantes.'},
+  {x:'Grupo «Imágenes para compartir»',r:'Desde este grupo se comparten las publicaciones de nuestras redes oficiales, en las que todos interactuamos el mismo día.'}]},
+ {t:'Legajo y foto corporativa',d:'Guardamos tus datos más relevantes: completá cada punto con cuidado y en orden.',k:[
+  {x:'Formulario «Nómina de Personal Escencial»',l:[L('Abrir formulario','https://tally.so/r/KY1jDz')]},
+  {x:'Sesión de fotos corporativas',r:'Cada nuevo colaborador tiene su sesión de fotos. Esa foto es nuestra presentación formal y se usa en todas las plataformas.'}]},
+ {t:'Aplicaciones de uso diario',d:'Configuramos tus accesos. Importante: no compartas tu contraseña con nadie.',k:[
+  {x:'Webmail',r:'Tu mail corporativo es la base de todas las demás aplicaciones. Lo habilita RR. HH.',l:[L('Ingresar','https://correo.www.com.ar/'),L('Ver tutorial','https://youtu.be/nT2-OoV2jPY')]},
+  {x:'Slack',r:'Nuestra fuente principal de comunicación interna con todo el equipo.',l:[L('Ingresar',S),L('Ver tutorial','https://youtu.be/rjuSU2oUNaE')]},
+  {x:'CRM Clienty',r:'Centraliza y automatiza el seguimiento de prospectos. Tu usuario te lo entrega el líder de tu área.',l:[L('Ingresar','https://escencialconsultora.clienty.co/')]}]},
+ {t:'Documentación institucional',d:'Estas políticas deben leerse con atención, firmarse y devolverse a RR. HH. Si tenés dudas, consultalas antes de firmar. Quienes trabajan en otra provincia o país las imprimen, firman, escanean y envían a rrhh@escencialconsult.com.ar con el nombre del documento como asunto; en la oficina se pueden entregar en mano.',docs:[
+  {x:'Política de gestión de información y accesos',doc:'politica-gestion-de-informacion-y-accesos',n:4,r:'Todo el trabajo se guarda en las cuentas oficiales de Escencial: está prohibido usar cuentas o Drives personales. Las cuentas nuevas del área se registran con su contraseña en el Trello de accesos. Se cuida la información de la empresa, los clientes y los alumnos; incumplir puede llevar a sanciones.'},
+  {x:'Confidencialidad de los archivos',doc:'confidencialidad-de-los-archivos',n:2,r:'Todos los archivos son confidenciales. Los documentos confidenciales los imprimís vos, sin delegarlo en terceros, y los revisás antes de imprimir o enviar. Ante una duda consultá a tu supervisor y reportá enseguida cualquier incidente.'},
+  {x:'Política de home office',doc:'politica-home-office',n:5,r:'Cumplís tu horario habitual. Necesitás internet estable: si falla, trabajás desde la oficina o un lugar tranquilo (los viáticos no se cubren). En reuniones virtuales hay 10 minutos de tolerancia y van cámara y micrófono encendidos. Todo se guarda en el Drive de la empresa. Si no se cumple, se puede perder el beneficio.'},
+  {x:'Política de orden y uso de espacios',doc:'politica-orden-y-uso-de-espacios',n:5,r:'Fichá tu ingreso y egreso, nunca por otra persona. Dejá tu puesto limpio al retirarte y los espacios comunes impecables. Las visitas entran solo con autorización del responsable de área. Los espacios de grabación son solo para actividades planificadas. En el coworking de Escencial LATAM la tarjeta de acceso es personal y su reposición corre por cuenta del colaborador.'},
+  {x:'Procedimiento de interacción en redes sociales',doc:'interaccion-redes-sociales',n:6,r:'Interactuar con las redes oficiales es obligatorio: dar «me gusta» y comentar cada publicación el mismo día (como máximo hasta las 10 h del día siguiente). En la inducción te suman al grupo de WhatsApp «Imágenes para compartir», desde donde se comparten las publicaciones. Informá a RR. HH. y al área IN las cuentas desde las que vas a interactuar, siempre con tu mismo nombre y apellido; si no tenés redes, tenés que crearlas. El área IN registra la participación y la falta reiterada se tiene en cuenta en la evaluación de desempeño.'}]},
+ {t:'Conocé al equipo',d:'Recorremos juntos la sección Equipo para que conozcas las caras de cada área.',k:[{x:'Equipo Escencial',l:[{t:'Ir a Equipo',u:'#equipo',int:1}]}]}
+];
+const link=l=>`<a href="${l.u}" ${l.int?'':'target="_blank" rel="noopener"'}>${l.t}</a>`;
+document.getElementById('steps').innerHTML=steps.map((s,i)=>`<article class="step"><div class="n">${i+1}</div><div class="body"><h3>${s.t}</h3><p>${s.d}</p>${s.k?`<ul class="sub">${s.k.map(k=>`<li><strong>${k.x}</strong>${k.r?`<span class="sum">${k.r}</span>`:''}${k.l?`<div class="links">${k.l.map(link).join('')}</div>`:''}</li>`).join('')}</ul>`:''}${s.docs?s.docs.map(d=>`<div class="doc"><div class="ic">${d.doc?'PDF':'DOC'}</div><div><h4>${d.x}</h4><p class="sum">${d.r}</p><div class="links">${d.doc?`<button class="lnk" data-doc="${d.doc}" data-n="${d.n}" data-t="${d.x}">Leer completa</button>`:`<a href="${d.url}" target="_blank" rel="noopener">Leer completa</a>`}</div></div></div>`).join(''):''}</div></article>`).join('');
+
+const svg=document.getElementById('svg'),fig=document.getElementById('path');
+const short=['Áreas','Registro','Legajo','Apps','Documentos','Equipo'];
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight,n=steps.length,m=W<520?24:52;
+ const pts=steps.map((s,i)=>[m+i*(W-2*m)/(n-1),i%2?H*.32:H*.62]);
+ let d=`M${pts[0][0]},${pts[0][1]}`;for(let i=1;i<n;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+ const r=W<520?13:22;
+ const g=pts.map(([x,y],i)=>{const ly=i%2?y-r-12:y+r+22,last=i===n-1;
+  return `<g><circle cx="${x}" cy="${y+3}" r="${r}" fill="#00000033"/><circle cx="${x}" cy="${y}" r="${r}" fill="${last?'#c1ff72':i%2?'#22d9df':'#0b4a6e'}" stroke="#ffffff" stroke-width="2.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="${W<520?12:16}" fill="${last||i%2?'#020f27':'#fff'}">${i+1}</text>${W<520?'':`<text x="${x}" y="${ly}" text-anchor="middle" font-family="Catamaran" font-weight="600" font-size="15" fill="#dfe5ec">${short[i]}</text>`}</g>`}).join('');
+ svg.innerHTML=`<path d="${d}" fill="none" stroke="#22d9df2e" stroke-width="${W<520?14:22}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#ffffff88" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>${g}`};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+const vw=document.getElementById('viewer');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(!b)return;const id=b.dataset.doc,n=+b.dataset.n;document.getElementById('vtitle').textContent=b.dataset.t;document.getElementById('vbody').innerHTML=Array.from({length:n},(_,i)=>`<img src="docimg/${id}-${i+1}.jpg" alt="${b.dataset.t}, página ${i+1} de ${n}" loading="lazy">`).join('');vw.showModal();document.getElementById('vbody').scrollTop=0});
+document.getElementById('vclose').addEventListener('click',()=>vw.close());
+vw.addEventListener('click',e=>{if(e.target===vw)vw.close()});
+
+const AREAS=[['dir','Dirección'],['adm','Administración'],['com','Comercial'],['mkt','Marketing'],['prog','IN / Programación'],['acad','Gestión académica y técnica'],['rrhh','RR. HH.']];
+const people=[{"area": "dir", "name": "Laura", "role": "CEO y fundadora", "photo": "ec3415267064b2875a80534aa03e499c", "order": 1}, {"area": "dir", "name": "Fabiana Ferreyra Valenzuela", "role": "Gerente comercial", "photo": "d0a459bf0291b1106b5a5b0de931e4cb", "order": 2}, {"area": "adm", "name": "Melani Ruiz", "role": "", "photo": "145c259bac5eb811d286bdad812feaf0", "order": 11}, {"area": "adm", "name": "Monica Bernal", "role": "", "photo": "fede2058f1c719658427c0de6db6273e", "order": 12}, {"area": "adm", "name": "Braian Rafael Ruiz", "role": "", "photo": "8546433c0544f1b8479be47fa4e6d47b", "order": 13}, {"area": "com", "name": "Fabiana Ferreyra Valenzuela", "role": "Lider", "photo": "f1370ea92a39afd180324b38e9da50ed", "order": 14}, {"area": "com", "name": "Clara Yanina Juarez", "role": "", "photo": "4ad6ae55772f34d4d74371a473d8327d", "order": 15}, {"area": "com", "name": "Erika Juarez", "role": "", "photo": "959f50443cefe9e6904548768a45b3c3", "order": 16}, {"area": "com", "name": "Melina Sarco", "role": "", "photo": "a238908fbb540c1ba006641e043104a6", "order": 17}, {"area": "com", "name": "Paula Barros", "role": "", "photo": "b734032e9f42c3e48be80fc70e3eb775", "order": 99}, {"area": "mkt", "name": "Jeinmis Muñoz", "role": "Lider", "photo": "00ea2ae0d388dee59904498f6a32ab8a", "order": 18}, {"area": "mkt", "name": "Laila Chacon", "role": "", "photo": "882931168a5ae26cab7eb9949d97348c", "order": 19}, {"area": "mkt", "name": "Ana Lucia Lurici Romero", "role": "", "photo": "9e0e0d9bf9a35e8a50b8bb5460516133", "order": 20}, {"area": "prog", "name": "Marcela Herrera", "role": "Lider", "photo": "af72ac62bc7af1010b2fece89977cd1a", "order": 24}, {"area": "prog", "name": "Santiago Colque", "role": "", "photo": "8d0b2e02e44868821901ee65906924c3", "order": 25}, {"area": "prog", "name": "Renzo Moisés Viera Terrazas", "role": "", "photo": "", "order": 26}, {"area": "prog", "name": "Pablo Salomon Moya Peña", "role": "", "photo": "", "order": 27}, {"area": "acad", "name": "Fabiana Ferreyra Valenzuela", "role": "Lider", "photo": "b1ca4ab4aed23d67354f3ff6d7172a6a", "order": 31}, {"area": "acad", "name": "Angela Carolina Atencio Albornoz", "role": "Academico", "photo": "05024b7a4dec6617a3cca26f3a7963b6", "order": 32}, {"area": "acad", "name": "Sonia Noemi Sandoval", "role": "Academico", "photo": "ece7cc68eae55ebb1c6e4b6e84ec0ea8", "order": 33}, {"area": "acad", "name": "Katherine Adienet Cipriani de Chauvez", "role": "G. Tècnica", "photo": "7ae61c729d3bdd13b27d019ce805f5af", "order": 34}, {"area": "acad", "name": "Melina Albarracin", "role": "G. Tècnica", "photo": "d74adfdfee25346fc197c80ac09494e8", "order": 35}, {"area": "rrhh", "name": "Ayelen Lamas", "role": "Lider", "photo": "0d9ca465f2a159e84b534fb33355b451", "order": 38}, {"area": "rrhh", "name": "Paola Siles", "role": "Lider", "photo": "f237a81cb823da694f9e23c46c5f3055", "order": 39}, {"area": "rrhh", "name": "Carla Coronel Suarez", "role": "", "photo": "5a769f03df9bd6d9122f5e96bf147e18", "order": 40}, {"area": "rrhh", "name": "Micaela Salinas", "role": "", "photo": "8ecd2fc90a754858286bf9145c12ad3d", "order": 41}];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+document.getElementById('areas').innerHTML=AREAS.map(([k,label])=>{const list=people.filter(p=>p.area===k).sort((x,y)=>x.order-y.order);if(!list.length)return '';
+ return `<section class="ablk"><div class="ah"><span class="cnt">${list.length}</span><h3>${label}</h3></div><div class="ppl">${list.map(p=>`<article class="pc"><div class="ph">${p.photo?`<img src="fotos/${p.photo}.jpg" alt="Foto de ${esc(p.name)}" loading="lazy">`:esc(ini(p.name))}</div><strong>${esc(p.name)}</strong>${p.role?`<div class="r">${esc(p.role)}</div>`:''}</article>`).join('')}</div></section>`}).join('');
+document.getElementById('total').textContent=`${people.length} personas`;
+}
+</script>
+</body>
+</html>
